@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palak Hirani — Portfolio 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:wght@400;500&family=DM+Mono:wght@300;400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+--warm-white:#fff7f8;
+--ink:#3a2330;
+--ink-soft:#5b3848;
+--muted:#9a6f83;
+--accent:#d46a8c;
+--accent-mid:#be5478;
+--accent-soft:#fde6ee;
+--border:#efbfd0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Jost,sans-serif;background:var(--warm-white);color:var(--ink);overflow-x:hidden}
+img{max-width:100%;display:block}
+section{padding:100px 8vw}
+nav{
+position:fixed;top:0;width:100%;z-index:1000;
+display:flex;justify-content:space-between;align-items:center;
+padding:20px 5vw;
+background:linear-gradient(to bottom,var(--ink),transparent);
+backdrop-filter:blur(2px)
+}
+.logo,.nav-links a{
+font-family:"DM Mono",monospace;
+text-transform:uppercase;letter-spacing:2px;color:white;text-decoration:none
+}
+.logo{font-size:11px}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:10px}
+.hero{
+height:100vh;display:flex;align-items:center;justify-content:center;
+text-align:center;position:relative;color:white;
+background:url("hero.jpg") center bottom/cover no-repeat
+}
+.hero:before{
+content:"";position:absolute;inset:0;background:rgba(8,18,30,.45)
+}
+.hero-content{position:relative;z-index:2}
+.mono{font-family:"DM Mono",monospace;letter-spacing:3px}
+.hero h1{
+font-family:"Cormorant Garamond",serif;
+font-style:italic;font-weight:700;
+font-size:clamp(110px,17vw,218px);
+text-shadow:0 10px 40px rgba(10,30,50,.4)
+}
+.btns{margin-top:30px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.btn{
+padding:14px 28px;border:1px solid var(--border);
+text-decoration:none;transition:.5s cubic-bezier(.22,1,.36,1)
+}
+.primary{background:var(--ink);color:white}
+.secondary{color:white}
+.btn:hover{transform:translateY(-3px)}
+.about-grid{
+display:grid;grid-template-columns:1fr 340px;gap:60px;align-items:center
+}
+h2{
+font-family:"Playfair Display",serif;
+font-size:clamp(36px,5vw,60px);font-weight:400
+}
+em{color:var(--accent)}
+.portrait{
+border:1px solid var(--border);
+padding:12px;height:440px
+}
+.portrait img{height:100%;width:100%;object-fit:cover}
+.interests{
+display:flex;gap:20px;flex-wrap:wrap;margin-top:50px
+}
+.interest{
+width:88px;height:88px;border:1px solid var(--border);
+display:flex;align-items:center;justify-content:center;
+font-family:"DM Mono",monospace;font-size:10px;text-transform:uppercase
+}
+.polaroids{display:flex;gap:30px;flex-wrap:wrap;margin-top:50px}
+.polaroid{
+width:220px;padding:10px 10px 40px;background:white;
+border:1px solid var(--border);
+box-shadow:0 12px 30px rgba(10,30,50,.12)
+}
+.polaroid:nth-child(1){transform:rotate(-4deg)}
+.polaroid:nth-child(2){transform:rotate(3deg)}
+.polaroid:nth-child(3){transform:rotate(-2deg)}
+.polaroid:nth-child(4){transform:rotate(5deg)}
+.quote{
+background:linear-gradient(135deg,var(--accent-soft),white);
+border-top:1px solid var(--border);
+border-bottom:1px solid var(--border);
+text-align:center
+}
+.quote h3{
+font-family:"Playfair Display",serif;
+font-style:italic;font-size:clamp(32px,5vw,64px)
+}
+.work-grid{
+display:grid;grid-template-columns:1.38fr 1fr;gap:20px
+}
+.column{display:flex;flex-direction:column;gap:20px}
+.work-item{position:relative;overflow:hidden}
+.work-item img{width:100%}
+.overlay{
+position:absolute;inset:0;background:rgba(10,30,50,.55);
+display:flex;align-items:flex-end;padding:20px;
+opacity:0;transition:.5s cubic-bezier(.22,1,.36,1);color:white
+}
+.work-item:hover .overlay{opacity:1}
+.services{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px
+}
+.card{
+border:1px solid var(--border);padding:30px;background:white
+}
+.card h4{font-family:"Playfair Display",serif;font-size:28px}
+.contact{
+display:grid;grid-template-columns:1fr 1fr;gap:60px
+}
+.contact a{color:var(--accent);text-decoration:none}
+form input,form textarea{
+width:100%;padding:12px 0;background:none;border:none;
+border-bottom:1px solid var(--border);margin-bottom:20px;font-family:Jost
+}
+footer{
+background:var(--ink);color:white;padding:40px 8vw;
+display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap
+}
+footer h3{
+font-family:"Cormorant Garamond",serif;
+font-style:italic;font-size:42px
+}
+@media(max-width:900px){
+.about-grid,.contact,.work-grid{grid-template-columns:1fr}
+.nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">PALAK HIRANI</div>
+<div class="nav-links">
+<a href="#about">ABOUT</a>
+<a href="#work">WORK</a>
+<a href="#services">WHAT I DO</a>
+<a href="#contact">CONTACT</a>
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-content">
+<div class="mono" style="font-size:9px;opacity:.7">PORTFOLIO — 2026</div>
+<div class="mono" style="margin-top:18px">HI, I'M</div>
+<h1>Palak</h1>
+<div class="mono">Student. Website Designer. Social Media Marketing. Content Manager. Freelancer. Athlete</div>
+<div class="btns">
+<a class="btn primary" href="#work">View Work</a>
+<a class="btn secondary" href="#contact">Let's Talk →</a>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="about-grid">
+<div>
+<h2>She builds, she brands, she runs the race — and she does it all on her own terms.</h2>
+<p style="margin-top:25px;font-size:18px;line-height:1.8">
+I'm a Grade 12 student, freelancer, and athlete who wears every hat and makes each one fit. I design websites, manage social media, create content, and run campaigns — all while competing on the track and showing up fully in everything I do. I don't wait for a brief to get creative or a team to get things done. I work independently, I work intentionally, and I make it look good doing it.
+</p>
+</div>
+<div class="portrait"><img src="portrait.jpg"></div>
+</div>
+
+<div class="interests">
+<div class="interest">Art</div>
+<div class="interest">Social Media</div>
+<div class="interest">Sports</div>
+<div class="interest">Music</div>
+</div>
+
+<h2 style="margin-top:80px">A Peek At My Life</h2>
+<div class="polaroids">
+<div class="polaroid"><img src="life1.jpg"></div>
+<div class="polaroid"><img src="life2.jpg"></div>
+<div class="polaroid"><img src="life3.jpg"></div>
+<div class="polaroid"><img src="life4.jpg"></div>
+</div>
+</section>
+
+<section class="quote">
+<h3>“I don’t pick one thing — I pick <em>everything</em>, and I make it work.”</h3>
+<p class="mono" style="margin-top:20px">PALAK HIRANI</p>
+</section>
+
+<section id="work">
+<h2>The <em>work</em></h2>
+<div class="work-grid" style="margin-top:50px">
+<div class="column">
+<div class="work-item"><img src="work1.jpg"><div class="overlay">Website Design</div></div>
+<div class="work-item"><img src="work3.jpg"><div class="overlay">Content Creation</div></div>
+</div>
+<div class="column">
+<div class="work-item"><img src="work2.jpg"><div class="overlay">Marketing</div></div>
+<div class="work-item"><img src="work4.jpg"><div class="overlay">Brand Direction</div></div>
+</div>
+</div>
+</section>
+
+<section id="services">
+<h2>What I Do</h2>
+<div class="services" style="margin-top:40px">
+<div class="card"><h4>01. Web Design</h4><p>Clean, modern websites built from scratch that look sharp and actually convert.</p></div>
+<div class="card"><h4>02. Social Media Marketing</h4><p>Strategy, content, and consistency that grows brands and stops the scroll.</p></div>
+<div class="card"><h4>03. Content Management</h4><p>Keeping brands organised, on-schedule, and sounding like themselves across every platform.</p></div>
+<div class="card"><h4>04. Freelance Creative Direction</h4><p>A fresh, independent eye for visuals and brand identity — no agency needed.</p></div>
+</div>
+</section>
+
+<section id="contact">
+<div class="contact">
+<div>
+<h2><em>Let's Talk</em></h2>
+<p>Email: <a href="mailto:hiranipalak85@gmail.com">hiranipalak85@gmail.com</a></p><br>
+<p>Instagram: @ohhh_palak</p><br>
+<p>TikTok: -</p><br>
+<p>LinkedIn: https://www.linkedin.com/in/palak-hirani-78b74239b/</p>
+</div>
+<div>
+<form>
+<input placeholder="Name">
+<input placeholder="Email">
+<textarea rows="5" placeholder="Message"></textarea>
+<button class="btn primary" type="submit">Submit</button>
+</form>
+</div>
+</div>
+</section>
+
+<footer>
+<h3>Palak Hirani</h3>
+<div class="mono">© 2026 — All rights reserved</div>
+<div class="mono">INSTAGRAM · TIKTOK · LINKEDIN · EMAIL</div>
+</footer>
+
+</body>
+</html>
